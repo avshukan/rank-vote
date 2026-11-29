@@ -167,6 +167,7 @@ adapts to the column rather than moving the column.
 | 52  | Upgrade API to NestJS 12   | Ops      | Medium | —       | Breaking changes unassessed; needs ID-25 first      |
 | 53  | Fix API test:debug script  | Ops      | Low    | —       | Fix jest path; drop ts-node/tsconfig-paths deps     |
 | 54  | Fix untouched ballot bias  | Quality  | High   | —       | Untouched ballots copy creator order; skews Borda   |
+| 55  | Recall created polls       | Value    | Medium | —       | Device-local list on / with vote and results links  |
 
 ---
 
