@@ -169,6 +169,8 @@ adapts to the column rather than moving the column.
 | 54  | Fix untouched ballot bias  | Quality  | High   | —       | Untouched ballots copy creator order; skews Borda   |
 | 55  | Recall created polls       | Value    | Medium | —       | Device-local list on / with vote and results links  |
 | 56  | Vote and share on results  | Quality  | Medium | —       | Show share link and Vote action on results          |
+| 57  | Reject blank/dup options   | Quality  | Medium | —       | Trim; reject blank text and equal options           |
+| 58  | Cap poll text length       | Quality  | Medium | —       | Max lengths in shared, API and form                 |
 
 ---
 
