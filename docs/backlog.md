@@ -173,6 +173,7 @@ adapts to the column rather than moving the column.
 | 58  | Cap poll text length       | Quality  | Medium | —       | Max lengths in shared, API and form                 |
 | 59  | Trim acceptance criteria   | Ops      | Medium | —       | Move completed criteria out; keep active ones       |
 | 60  | Optimize context loading   | Ops      | Medium | —       | Progressive disclosure for agent docs; after #155   |
+| 61  | Evaluate AIHero skills     | Ops      | High   | —       | Review Pocock skills; adopt only fitting ones       |
 
 ---
 
