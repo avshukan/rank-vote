@@ -171,6 +171,7 @@ adapts to the column rather than moving the column.
 | 56  | Vote and share on results  | Quality  | Medium | —       | Show share link and Vote action on results          |
 | 57  | Reject blank/dup options   | Quality  | Medium | —       | Trim; reject blank text and equal options           |
 | 58  | Cap poll text length       | Quality  | Medium | —       | Max lengths in shared, API and form                 |
+| 59  | Trim acceptance criteria   | Ops      | Medium | —       | Move completed criteria out; keep active ones       |
 
 ---
 
