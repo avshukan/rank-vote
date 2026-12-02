@@ -4509,6 +4509,145 @@ is open with no comments at readiness.
 
 ---
 
+## ID-59 Trim acceptance criteria
+
+From Issue #155. This file keeps the criteria of every finished item, so it
+has grown to 64% completed-task history. ID-59 removes that history, keeps the
+active criteria, and sets a lifecycle that stops the file growing again. This
+is documentation and process maintenance plus one repository test. App, API,
+shared-package, storage and production tooling behaviour do not change. The
+work lands as two PRs after this readiness PR (decision D).
+
+### Removal and preservation
+
+- [ ] The sections of the 19 `Done` items are removed: #3, #4, #18, #5, #17,
+      #27, #31, #35, #29, #28, ID-6, ID-19, ID-39, ID-40, ID-42, ID-41, ID-30,
+      ID-47 and ID-49. No archive file of completed criteria is created.
+- [ ] Each removed section is first audited against the canonical docs and
+      the existing tests. A requirement, contract or accepted decision that
+      still constrains future changes moves to its canonical home, unless it
+      is already there. Everything else stays in Git history: task history,
+      readiness baselines, one-off checklists, and criteria that are already
+      superseded, such as the scaffold endpoint ID-30 removed.
+- [ ] Every reference from an active section to a removed one still resolves.
+      Its contract has a canonical home that names the item. Example: the
+      ID-6 mobile contract, which ID-20, ID-8, ID-11 and ID-46 cite, while the
+      canonical docs carry only its summary.
+- [ ] The #29 production contract that is still valid moves into
+      `docs/production.md`. The text that calls #29 the production contract is
+      re-pointed there.
+- [ ] Unique deployment and recovery evidence (#29, #28, ID-42) is referenced
+      through a GitHub link on a full commit SHA. The commit is a `main`
+      revision that contains the section, the link anchors the item heading,
+      and the text names the subsection. No moved text presents a criterion
+      as runtime-verified when its evidence was missing.
+- [ ] `docs/08-known-limitations.md` (Operations) lists the #29 checks that
+      have no recorded runtime result, in about ten lines. It links the full
+      record and Issue #162 (decision C).
+- [ ] Every inbound reference is updated: `README.md`,
+      `docs/05-architecture.md`, `docs/06-decisions.md`, `docs/07-process.md`,
+      `docs/08-known-limitations.md`, `docs/10-storage.md`,
+      `docs/production.md`, and the comment in
+      `apps/web/src/features/results/positions.ts`. References to the #32
+      section stay as they are.
+- [ ] _Not specified yet_ is removed, and the file header stops linking to it.
+      _Post-MVP_ is unchanged (decision E).
+- [ ] The sections of the 9 active items stay byte-identical: ID-20, #32,
+      ID-8, ID-43, ID-11, ID-24, ID-46, ID-25 and ID-44.
+
+### Lifecycle
+
+- [ ] `docs/07-process.md` states the lifecycle once (decision A). The PR
+      that moves an item to `Done` or `Cancelled` removes its criteria
+      section in the same PR. It first moves durable contracts and decisions
+      into the canonical docs and regression checks into tests.
+- [ ] For owner-operated items, that PR's description holds the runtime
+      evidence, without secrets. The relevant canonical doc gets a one- or
+      two-line summary that links the PR.
+- [ ] The criteria file header, `task-readiness` and `backlog-sweep` carry
+      only the step that each one performs. In `task-readiness`, a combined
+      PR removes its criteria before merge, and its description keeps them
+      with the readiness result. In `backlog-sweep`, a move to `Done` or
+      `Cancelled` removes the section. The `docs/06-decisions.md` ADR records
+      decisions A–E.
+- [ ] A test in `pnpm test` (decision B) reuses `parseBacklog`. It fails when
+      the criteria file has an item section (`## #N …` or `## ID-N …`) for an
+      ID that is in `Done` or `Cancelled`, or that is missing from the
+      backlog. A `##` heading that is neither an item nor a known non-item
+      section is reported, not skipped. The failure names the ID and the fix.
+      Fixture-based tests cover each case, and the live file is also checked.
+
+### PR split
+
+- [ ] **PR 1:** the lifecycle docs and ADR, the 15 sections not related to
+      production, _Not specified yet_, and the `positions.ts` comment. ID-59
+      stays in `Todo`.
+- [ ] **PR 2:** #29, #28, ID-40 and ID-42, the production contract, the
+      known-limitations list, the remaining inbound references, and the CI
+      test. Once nothing it rejects is left, the test lands. ID-59 moves to
+      `Done`, and this section is removed under its own rule.
+
+### Verification
+
+- [ ] Each PR description gives the file size before and after
+      (`wc -l -m`; 4,535 lines and 240,745 characters at readiness). For each
+      removed section it says where the content went: a named canonical doc
+      or test, already canonical, or Git history only.
+- [ ] A script compares each active section on the branch with `main` and
+      shows no difference.
+- [ ] Each pinned link resolves to a revision that contains the named
+      section (`git show <sha>:docs/acceptance-criteria.md`). A grep for
+      `acceptance-criteria` finds no reference to a removed section.
+- [ ] `make verify` passes. No historical criterion is re-accepted and no
+      production operation runs. There is no runtime change to verify end to
+      end.
+
+### Out of Scope (tracked separately)
+
+- Agent context-loading policy, and how `AGENTS.md` lists the key documents
+  → ID-60, which follows ID-59.
+- Running the #29 checks that lack evidence → Issue #162 (triage pending).
+- Stale content inside active sections, such as old baselines → the
+  `backlog-sweep` "Readiness stale?" check.
+- Renaming headings from `#N` to `ID-N` → not needed: the test accepts both.
+
+### Baseline on `main`
+
+At readiness (`9549af4`) the file has 4,535 lines and 240,745 characters. The
+19 sections of `Done` items hold about 155,000 characters, and the 9 active
+sections hold about 84,600. No script or test parses the file. 13 references
+in 9 docs and one code comment point into it. Four docs (`README.md`,
+`06-decisions`, `07-process`, `10-storage`) cite #29 only as evidence.
+`production.md` and `08-known-limitations` cite it both as evidence and as the
+production contract, and `05-architecture` cites it as the contract only.
+The list in #29, _Criteria without recorded runtime evidence_, is tracked
+nowhere else.
+_Not specified yet_ still names Issue #121, which is ID-48 now. Squash merges
+build the commit message from commit messages, so a PR description never
+reaches Git.
+
+### Readiness Decisions
+
+- **Accepted (A):** the PR that moves an item to `Done` or `Cancelled` removes
+  its section, and runtime evidence lives in that PR's description. The owner
+  accepted that this evidence is on GitHub only, not in Git.
+- **Accepted (B):** the standing safeguard is a CI test, not a separate sweep
+  process.
+- **Accepted (C):** the #29 gaps are listed in `docs/08-known-limitations.md`
+  and tracked as Issue #162, which was opened during readiness.
+- **Accepted (D):** two implementation PRs, split as above.
+- **Accepted (E):** _Not specified yet_ is removed and _Post-MVP_ is kept.
+- **Already settled in Issue #155, not decided again:** no archive; history
+  in Git and PRs; pinned references for evidence; no re-verification; active
+  criteria intact.
+- **Implementation judgment, not an owner decision:** the canonical home of
+  each moved contract, the wording of the link and the ADR, which documents
+  carry the lifecycle steps, and how the test parses headings.
+- The combined readiness-and-implementation PR is not used: the item is not
+  small.
+
+---
+
 ## Not specified yet
 
 Open backlog items with no criteria in this file. Listed so the gap is visible;
