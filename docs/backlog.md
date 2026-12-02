@@ -172,7 +172,7 @@ adapts to the column rather than moving the column.
 | 57  | Reject blank/dup options   | Quality  | Medium | —       | Trim; reject blank text and equal options           |
 | 58  | Cap poll text length       | Quality  | Medium | —       | Max lengths in shared, API and form                 |
 | 59  | Trim acceptance criteria   | Ops      | Medium | Ready   | Move completed criteria out; keep active ones       |
-| 60  | Optimize context loading   | Ops      | Medium | —       | Progressive disclosure for agent docs; after #155   |
+| 60  | Optimize context loading   | Ops      | Medium | Blocked | Progressive disclosure for agent docs; needs ID-59  |
 | 61  | Evaluate AIHero skills     | Ops      | High   | —       | Review Pocock skills; adopt only fitting ones       |
 
 ---
