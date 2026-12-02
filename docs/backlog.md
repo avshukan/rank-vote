@@ -174,6 +174,7 @@ adapts to the column rather than moving the column.
 | 59  | Trim acceptance criteria   | Ops      | Medium | Ready   | Move completed criteria out; keep active ones       |
 | 60  | Optimize context loading   | Ops      | Medium | —       | Progressive disclosure for agent docs; after #155   |
 | 61  | Evaluate AIHero skills     | Ops      | High   | —       | Review Pocock skills; adopt only fitting ones       |
+| 62  | Record #29 runtime checks  | Ops      | High   | —       | Owner runs probes; port/proxy/peer checks first     |
 
 ---
 
