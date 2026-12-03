@@ -69,7 +69,8 @@ Users may need to refresh the page manually.
 The web app supports desktop and mobile browsers at every width from 320 CSS px
 upward (ID-6); narrower screens are not supported. On a touch screen a swipe
 scrolls the page and a press and hold drags a ballot row; the ↑/↓ buttons
-remain the alternative.
+remain the alternative. The full contract is the "Mobile layout from 320 CSS
+px" decision in `docs/06-decisions.md`.
 
 No native mobile app support.
 
