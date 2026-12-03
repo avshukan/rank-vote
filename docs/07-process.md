@@ -77,6 +77,21 @@ runtime evidence is under #29 in `docs/acceptance-criteria.md`. See
 7. Each merge should be production-ready; cut a release when there is something
    to release
 
+### Acceptance criteria lifecycle
+
+`docs/acceptance-criteria.md` holds the criteria of open items only. The pull
+request that moves an item to `Done` or `Cancelled` removes the item's section.
+Before that, it moves the contracts and decisions that still constrain later
+changes into the canonical docs and the regression checks into tests;
+everything else, such as baselines and one-off checklists, stays in Git
+history. No archive of completed criteria is kept.
+
+For an owner-operated item, that pull request's description holds the runtime
+evidence, without secrets, and the relevant canonical doc gets a one- or
+two-line summary that links the pull request. A squash merge does not copy the
+description into Git, so this evidence lives on GitHub only. The "Acceptance
+criteria lifecycle" decision in `docs/06-decisions.md` records why.
+
 ---
 
 ## Definition of Done (DoD)
