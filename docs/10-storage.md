@@ -98,9 +98,10 @@ network, volume, credentials, worktree and image were removed. The verified
 dump and checksum remain offsite under `~/backups/rank-vote/` on the owner's WSL
 machine.
 
-See `docs/acceptance-criteria.md` for the complete #28 contract and completion
-evidence. The successful drill proved the complete recovery path; the retained
-local copy is the Stage 1 artifact, not the intended long-term backup service.
+The drill's full criteria and owner-supplied record are _Completion evidence_
+in the [ID-28 criteria at `1914f28`](https://github.com/avshukan/rank-vote/blob/1914f28cd76bfe6fa5d291fa689bb8a8d4143d70/docs/acceptance-criteria.md#28-manual-offsite-backup). The
+successful drill proved the complete recovery path; the retained local copy is
+the Stage 1 artifact, not the intended long-term backup service.
 
 ### Stage 2 — automated offsite backups
 
@@ -188,8 +189,8 @@ Its first-initialization SQL hook creates the non-superuser app/database owner
 using a separate bootstrap credential; normal deploy requires the existing
 external volume. Prisma's schema engine is preloaded during image build, since
 the migration container's internal database network has no internet access.
-The deployment evidence for `v0.1.0` is recorded under #29 in
-`docs/acceptance-criteria.md`, separately from the #28 recovery drill.
+`docs/production.md` links the deployment evidence for `v0.1.0`, separately
+from the #28 recovery drill.
 
 ### Backup / restore
 

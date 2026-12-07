@@ -277,8 +277,8 @@ and PostgreSQL's first-initialization SQL hook. Prisma's schema engine is
 downloaded into the API image during build so the one-shot migration can run on
 the internal database network without internet access. The Caddy snippet and
 validate/reload command preserve the independently managed proxy lifecycle.
-See `docs/production.md`; the host and public evidence for `v0.1.0` is recorded
-under #29 in `docs/acceptance-criteria.md`.
+See `docs/production.md`, which holds the production contract and links the
+host and public evidence for `v0.1.0`.
 
 Rejected for the first release:
 
@@ -1090,8 +1090,7 @@ Rejected:
 
 Status:
 
-- accepted; being implemented by backlog ID-59, whose second pull request adds
-  the test (B)
+- accepted; implemented by backlog ID-59
 
 Chosen:
 
@@ -1103,11 +1102,13 @@ Chosen:
   request's description, without secrets, and the relevant canonical doc gets
   a one- or two-line summary that links it. Evidence already in Git is cited
   through a link pinned to a full commit SHA
-- **(B)** a test in `pnpm test` is the standing safeguard, not a separate sweep
-  process. It fails when the criteria file has a section for an item in `Done`
-  or `Cancelled`, or for an ID that is not in the backlog
+- **(B)** a test in `pnpm test`, `scripts/acceptance-criteria.test.mjs`, is
+  the standing safeguard, not a separate sweep process. It fails when the
+  criteria file has a section for an item in `Done` or `Cancelled`, or for an
+  ID that is not in the backlog, and it reports a `##` heading it cannot
+  classify instead of skipping it
 - **(C)** the ID-29 checks that have no recorded runtime result are listed in
-  `docs/08-known-limitations.md` and tracked as Issue #162
+  `docs/08-known-limitations.md` and tracked as Issue #162, now ID-62
 - **(D)** ID-59 lands in two pull requests: first the lifecycle and the
   sections not related to production, then the production sections and the
   test

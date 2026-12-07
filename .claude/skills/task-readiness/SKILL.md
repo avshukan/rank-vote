@@ -107,9 +107,9 @@ may need explicit contracts, examples, failure cases and owner decisions.
 8. **Ship through the approved PR path.**
    - **Default:** make a docs-only `docs/<name>` PR with the readiness outcome;
      run `make format-check` and
-     `node --test scripts/backlog-promotion.test.mjs`. For `Ready`, begin
-     implementation only after this PR lands on `main`. For `Design` or
-     `Blocked`, do not implement around unresolved gaps.
+     `node --test scripts/backlog-promotion.test.mjs scripts/acceptance-criteria.test.mjs`.
+     For `Ready`, begin implementation only after this PR lands on `main`. For
+     `Design` or `Blocked`, do not implement around unresolved gaps.
    - **Explicitly owner-approved single PR:** first write the agreed acceptance
      criteria and applicable decisions on the work branch, **before coding**;
      then implement and verify in that same PR. Record the owner's per-item
