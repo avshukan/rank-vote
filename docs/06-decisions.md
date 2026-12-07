@@ -862,11 +862,12 @@ Chosen:
   than 5 px, and the keyboard sensor is unchanged
 - the option text stays the drag activator, with `touch-action: manipulation`
   instead of `none`; the ↑/↓ buttons remain the alternative to dragging
-- **Updated 2026-10-26 (ID-47):** the dragged row is drawn above every other
-  row, with a mouse, by touch or with the keyboard, until its return after a
-  cancelled drag ends. It keeps its translucent `opacity-60 shadow-lg` look, so
-  the rows beneath show through it. dnd-kit's `DragOverlay` is not used: it
-  would rework the drag rendering tuned for touch
+- **Updated 2026-10-26 (ID-47):** the row being dragged, with a mouse, by touch
+  or with the keyboard, is drawn above every other row and keeps its
+  translucent `opacity-60 shadow-lg` look, so the rows beneath show through it.
+  A cancel ends that look at once; while the row returns to its place, it stays
+  above the resting rows but below a drag started meanwhile. dnd-kit's
+  `DragOverlay` is not used: it would rework the drag rendering tuned for touch
 
 Reason:
 
@@ -1105,7 +1106,7 @@ Chosen:
 - **(B)** a test in `pnpm test` is the standing safeguard, not a separate sweep
   process. It fails when the criteria file has a section for an item in `Done`
   or `Cancelled`, or for an ID that is not in the backlog
-- **(C)** the #29 checks that have no recorded runtime result are listed in
+- **(C)** the ID-29 checks that have no recorded runtime result are listed in
   `docs/08-known-limitations.md` and tracked as Issue #162
 - **(D)** ID-59 lands in two pull requests: first the lifecycle and the
   sections not related to production, then the production sections and the

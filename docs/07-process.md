@@ -59,7 +59,9 @@ runtime evidence is under #29 in `docs/acceptance-criteria.md`. See
    or blocker removal, rerun `task-readiness`. Preparation is not permission
    to implement. Before implementation, agree scope in
    `docs/acceptance-criteria.md` and merge the readiness PR; the implementation
-   PR refers to those criteria instead of restating them. Only a small,
+   PR refers to those criteria instead of restating them, through a link that
+   still works once it removes them: the readiness PR, or the section at a full
+   commit SHA. Only a small,
    low-risk `—` item may use the combined-PR exception, with explicit per-item
    owner approval (see `task-readiness`). Aim for a soft 25–50% of `Todo`
    in `Ready`. If picking a `Ready` item leaves fewer than 2 other `Ready`

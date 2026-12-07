@@ -210,7 +210,7 @@ Notes:
 - `scores` always contains ALL poll options, sorted by `score` DESC, then by `option.order` ASC
 - `title` is included so the results page renders with a single request
 - When no ballots have been submitted: `winners: []`, `scores` contains all options with `score: 0`, `totalBallots: 0`
-- Borda scoring (#4): an option ranked `r` out of `N` options earns `N − r`
+- Borda scoring (ID-4): an option ranked `r` out of `N` options earns `N − r`
   points
 - Results are calculated on the fly (no caching)
 

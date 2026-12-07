@@ -32,17 +32,17 @@ press and hold starts the drag, so a swipe over the list still scrolls
 
 → clicks "Submit"; on success the browser records the poll in `voted_poll_ids`
 and opens its results with a "Vote submitted" banner. A failed submit keeps
-the ranking and shows an inline error with Retry (#3)
+the ranking and shows an inline error with Retry (ID-3)
 
 A browser that has already voted on the poll goes from the vote link straight
-to the results, before the poll loads (#3)
+to the results, before the poll loads (ID-3)
 
 ---
 
 ## 4. Results
 
 The results page, `/poll/:id/results`, is public: anyone with the URL opens it,
-with or without a vote (#5).
+with or without a vote (ID-5).
 
 Participant sees:
 
@@ -54,7 +54,7 @@ Participant sees:
 
 With no ballots, "No votes yet" and the vote link `/poll/:id` with Copy replace
 the winner and the table. The one link serves both cases, because a browser
-that already voted is sent on to the results (#5)
+that already voted is sent on to the results (ID-5)
 
 → clicks an option's score, its only entry point, to open that option's
 Details view, `/poll/:id/results/options/:optionId` (ID-19). One row per place,
@@ -73,7 +73,7 @@ found", without Retry. A network error or `5xx` shows an error with Retry
 
 An unknown path, or one that runs past a route such as
 `/poll/:id/results/extra`, renders the shared not-found page with a "Create a
-poll" link to `/` (#18). A page that loads a poll renders the same component
+poll" link to `/` (ID-18). A page that loads a poll renders the same component
 inline with its own copy, such as "Poll not found". A `404` is final and offers
 no Retry; other load failures keep it
 

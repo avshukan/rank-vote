@@ -172,7 +172,7 @@ postgres (healthy) → migrate (completed) → api (healthy) → web
 The web and API images stay separate and independently scalable. nginx does not
 proxy API traffic, and no runtime frontend configuration layer is introduced.
 
-### API shutdown lifecycle (#35)
+### API shutdown lifecycle (ID-35)
 
 `configureApp` enables Nest shutdown hooks for `SIGTERM`. Nest 11 destroys the
 root `AppModule` before its imported modules; that root destroy hook closes the

@@ -5,7 +5,7 @@
  *
  * Every group of equal scores shares a range and the next position skips past
  * it: scores 5, 4, 4, 2 become "1", "2-3", "2-3", "4". The rule covers the
- * whole table, not only the winners — see docs/03-ux-flow.md (Results, #5).
+ * whole table, not only the winners — see docs/03-ux-flow.md (Results, ID-5).
  */
 export function positionLabels(scores: readonly { score: number }[]): string[] {
   const labels: string[] = [];
