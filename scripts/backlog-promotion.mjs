@@ -170,7 +170,7 @@ export function parseBacklog(text) {
   };
 }
 
-const backlogTables = (backlog) => [backlog.todo, backlog.done, backlog.cancelled];
+export const backlogTables = (backlog) => [backlog.todo, backlog.done, backlog.cancelled];
 
 // The `Format` rules of docs/backlog.md for its `Todo`, `Done` and `Cancelled`
 // tables.

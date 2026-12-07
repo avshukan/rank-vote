@@ -594,9 +594,8 @@ is _Completion evidence_ in the
    approves; **Allow administrators to bypass** off; deployment branches and
    tags limited to the tag rule `v*`; secret `PRODUCTION_SSH_KEY` (the private
    key) and variable `PRODUCTION_SSH_KNOWN_HOSTS` (the verified host-key line).
-   The Environment holds only these two. No production application or
-   database secret is stored in GitHub; they stay in `/etc/rank-vote/prod.env`
-   on the VPS.
+   No production application or database secret is stored in GitHub; they
+   stay in `/etc/rank-vote/prod.env` on the VPS.
 6. **Tag ruleset** (Settings → Rules → Rulesets → New tag ruleset): target
    `v*`, enforcement active, **Restrict updates** and **Restrict deletions**,
    no bypass.

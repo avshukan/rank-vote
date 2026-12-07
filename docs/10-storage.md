@@ -96,10 +96,17 @@ winner. This exercised restored poll, option, ballot and entry data rather than
 accepting `pg_restore` success alone. The temporary application, database,
 network, volume, credentials, worktree and image were removed. The verified
 dump and checksum remain offsite under `~/backups/rank-vote/` on the owner's WSL
-machine.
+machine, in a location only the owner can access; cleaning up a restore must
+not remove them.
 
-The drill's full criteria and owner-supplied record are _Completion evidence_
-in the [ID-28 criteria at `1914f28`](https://github.com/avshukan/rank-vote/blob/1914f28cd76bfe6fa5d291fa689bb8a8d4143d70/docs/acceptance-criteria.md#28-manual-offsite-backup). The
+Every manual backup keeps the same rules. While staged on the VPS, the dump and
+checksum are readable only by the operator; the filename carries a UTC
+timestamp and no secret; and no production password reaches a command argument
+or shell history.
+
+The drill's full criteria are the
+[ID-28 section at `1914f28`](https://github.com/avshukan/rank-vote/blob/1914f28cd76bfe6fa5d291fa689bb8a8d4143d70/docs/acceptance-criteria.md#28-manual-offsite-backup);
+its subsection _Completion evidence_ is the owner-supplied record. The
 successful drill proved the complete recovery path; the retained local copy is
 the Stage 1 artifact, not the intended long-term backup service.
 

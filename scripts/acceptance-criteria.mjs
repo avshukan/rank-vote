@@ -20,7 +20,7 @@
 // and the owner chose no dependency for that (docs/06-decisions.md, Acceptance
 // criteria lifecycle).
 
-import { BACKLOG_PATH, parseBacklog } from './backlog-promotion.mjs';
+import { BACKLOG_PATH, backlogTables, parseBacklog } from './backlog-promotion.mjs';
 
 export const CRITERIA_PATH = 'docs/acceptance-criteria.md';
 
@@ -51,7 +51,7 @@ export function criteriaSections(text) {
 export function lintCriteria(criteriaText, backlogText) {
   const backlog = parseBacklog(backlogText);
   const tableOf = new Map();
-  for (const table of [backlog.todo, backlog.done, backlog.cancelled]) {
+  for (const table of backlogTables(backlog)) {
     for (const row of table.rows) tableOf.set(String(Number(row.cells[0])), table.name);
   }
 
