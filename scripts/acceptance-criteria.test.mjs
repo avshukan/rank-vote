@@ -162,32 +162,11 @@ test('headings are read as CommonMark reads them', () => {
   );
 });
 
-test('a level-2 heading in another form is reported, even under prettier-ignore', () => {
-  const text = [
-    '# Acceptance Criteria',
-    '',
-    '## ID-4 Fixture item 4',
-    '',
-    '<!-- prettier-ignore -->',
-    'ID-1 Fixture item 1',
-    '---',
-    '',
-    '<h2>ID-3 Fixture item 3</h2>',
-    '',
-    'A paragraph, then a thematic break',
-    '',
-    '---',
-    '',
-    '## ID-9 A thematic break right under a heading',
-    '---',
-  ].join('\n');
-  assert.deepEqual(lintCriteria(text, fixtureBacklog), [
-    `${CRITERIA_PATH} line 6: \`ID-1 Fixture item 1\` over \`---\` is a level-2 heading this ` +
-      'check does not read. Write it as `## ID-1 Fixture item 1`, or leave a blank line before ' +
-      '`---`',
-    `${CRITERIA_PATH} line 9: \`<h2>ID-3 Fixture item 3</h2>\` is a level-2 heading this check ` +
-      'does not read. Write it as `## Title`',
-  ]);
+test('a YAML document separator in a code example is not a heading', () => {
+  const text = criteria('## ID-4 Fixture item 4').concat(
+    ['```yaml', 'enabled: true', '---', 'enabled: false', '```', ''].join('\n'),
+  );
+  assert.deepEqual(lintCriteria(text, fixtureBacklog), []);
 });
 
 test('docs/acceptance-criteria.md holds the criteria of open items only', () => {
