@@ -190,7 +190,7 @@ using a separate bootstrap credential; normal deploy requires the existing
 external volume. Prisma's schema engine is preloaded during image build, since
 the migration container's internal database network has no internet access.
 `docs/production.md` links the deployment evidence for `v0.1.0`, separately
-from the #28 recovery drill.
+from the ID-28 recovery drill.
 
 ### Backup / restore
 

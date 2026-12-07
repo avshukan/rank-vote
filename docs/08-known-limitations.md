@@ -113,7 +113,8 @@ the API and the web application. `docs/production.md` holds the single-VPS
 production contract and its operator sequence.
 
 Several first-deployment checks of ID-29 have no recorded runtime result.
-ID-62, from Issue #162, tracks running them:
+ID-62, from [Issue #162](https://github.com/avshukan/rank-vote/issues/162),
+tracks running them:
 
 - the client-IP boundary: Caddy's normalization of forwarding headers, the
   external proxy and rate-limit probes, and the second-peer check

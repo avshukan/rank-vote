@@ -38,8 +38,11 @@ Every deployment, manual or tag-triggered, keeps this contract:
   exactly the origin, with no development origin or wildcard. DNS points
   directly at the VPS (section 1)
 - **One trusted hop.** The API gets `TRUSTED_PROXY_HOPS=1` only once
-  inspection shows that all traffic crosses exactly one hop, Caddy, and that
-  nothing reaches the API around it (sections 1, 3 and 5)
+  inspection shows that all browser traffic crosses exactly one hop, Caddy,
+  and that no direct route reaches the API, through the public or the host's
+  loopback interfaces (sections 1, 3 and 5). The rule covers requests from
+  outside the API container; its own healthcheck calls it over the container's
+  loopback
 - **One API.** Exactly one API container and one Node process; more replicas
   wait for shared rate-limit state (ID-34)
 - **Fail-closed configuration.** A missing value, or one still equal to a
@@ -626,7 +629,7 @@ _Completion evidence_ in the
 [ID-29 criteria at `1914f28`](https://github.com/avshukan/rank-vote/blob/1914f28cd76bfe6fa5d291fa689bb8a8d4143d70/docs/acceptance-criteria.md#29-first-production-deploy). Its subsection
 _Criteria without recorded runtime evidence_ names the checks that have no
 recorded result; `docs/08-known-limitations.md` (Operations) summarizes them.
-The owner-supplied evidence of the #28 recovery drill is _Completion evidence_
+The owner-supplied evidence of the ID-28 recovery drill is _Completion evidence_
 in the [ID-28 criteria at `1914f28`](https://github.com/avshukan/rank-vote/blob/1914f28cd76bfe6fa5d291fa689bb8a8d4143d70/docs/acceptance-criteria.md#28-manual-offsite-backup), summarized
 in `docs/10-storage.md` (Stage 1).
 

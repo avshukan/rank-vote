@@ -89,7 +89,8 @@ everything else, such as baselines and one-off checklists, stays in Git
 history. No archive of completed criteria is kept. `pnpm test`
 (`scripts/acceptance-criteria.test.mjs`) fails while the file has a section of
 an item in `Done` or `Cancelled`, of an ID missing from the backlog, or under a
-`##` heading that names no item and is not a known section.
+`##` heading that names no item and is not a known section. Every line that
+opens a `##` heading counts, inside a code block too.
 
 For an owner-operated item, that pull request's description holds the runtime
 evidence, without secrets, and the relevant canonical doc gets a one- or

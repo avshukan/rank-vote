@@ -1106,7 +1106,9 @@ Chosen:
   the standing safeguard, not a separate sweep process. It fails when the
   criteria file has a section for an item in `Done` or `Cancelled`, or for an
   ID that is not in the backlog, and it reports a `##` heading it cannot
-  classify instead of skipping it
+  classify instead of skipping it. It reads lines, not Markdown: every line
+  that opens a `##` heading counts, even in a code block, so a misjudged code
+  block cannot hide a section
 - **(C)** the ID-29 checks that have no recorded runtime result are listed in
   `docs/08-known-limitations.md` and tracked as Issue #162, now ID-62
 - **(D)** ID-59 lands in two pull requests: first the lifecycle and the

@@ -4,6 +4,8 @@ import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
+import * as prettier from 'prettier';
+
 import { BACKLOG_PATH } from './backlog-promotion.mjs';
 import {
   CRITERIA_PATH,
@@ -79,7 +81,7 @@ test('every problem is reported, not only the first', () => {
   assert.equal(lintCriteria(text, fixtureBacklog).length, 3);
 });
 
-test('subsections and headings inside fenced code are not sections', () => {
+test('subsections and lines indented by four spaces are not sections', () => {
   const text = [
     '# Acceptance Criteria',
     '',
@@ -87,8 +89,8 @@ test('subsections and headings inside fenced code are not sections', () => {
     '',
     '### ID-1 is mentioned in a subsection',
     '',
-    '```text',
-    '## ID-1 Fixture item 1',
+    '```markdown',
+    '    ## ID-1 Fixture item 1',
     '```',
     '',
     POST_MVP,
@@ -101,6 +103,82 @@ test('subsections and headings inside fenced code are not sections', () => {
     ],
   );
   assert.deepEqual(lintCriteria(text, fixtureBacklog), []);
+});
+
+test('no code block hides a section: every `##` line counts', () => {
+  const text = [
+    '# Acceptance Criteria',
+    '',
+    '## ID-4 Fixture item 4',
+    '',
+    '````text',
+    '```',
+    '````',
+    '',
+    '## ID-1 Fixture item 1',
+    '',
+    '<!--',
+    '```',
+    '-->',
+    '',
+    '## ID-3 Fixture item 3',
+    '',
+    '```text',
+    '## ID-6 Fixture item 6',
+    '```',
+  ].join('\n');
+  assert.deepEqual(
+    lintCriteria(text, fixtureBacklog).map((problem) => problem.split(' is in')[0]),
+    [
+      `${CRITERIA_PATH} line 9: ID-1`,
+      `${CRITERIA_PATH} line 15: ID-3`,
+      `${CRITERIA_PATH} line 18: ID-6`,
+    ],
+  );
+});
+
+test('an empty `##` heading is reported', () => {
+  const text = criteria('## ID-4 Fixture item 4', '##', '## ##');
+  const problems = lintCriteria(text, fixtureBacklog);
+  assert.equal(problems.length, 2);
+  assert.match(problems[0], /: `##` is neither an item section/);
+});
+
+test('headings are read as CommonMark reads them', () => {
+  const text = criteria(
+    '   ## ID-1 Fixture item 1',
+    '##\tID-3 Fixture item 3',
+    '## ID-4 Fixture item 4 ##',
+    `${POST_MVP} ##`,
+    '##ID-6 is a paragraph',
+    '#### ID-6 is a subsection',
+  );
+  assert.deepEqual(
+    criteriaSections(text).map(({ heading, id }) => [heading, id]),
+    [
+      ['ID-1 Fixture item 1', '1'],
+      ['ID-3 Fixture item 3', '3'],
+      ['ID-4 Fixture item 4', '4'],
+      [KNOWN_SECTIONS[0], null],
+    ],
+  );
+});
+
+test('no setext heading survives Prettier, so none can hide a section', async () => {
+  const setext = [
+    '# Acceptance Criteria',
+    '',
+    'ID-1 Fixture item 1',
+    '---',
+    '',
+    'ID-3 Fixture',
+    'item 3',
+    '---',
+    '',
+  ];
+  const formatted = await prettier.format(setext.join('\n'), { parser: 'markdown' });
+  assert.doesNotMatch(formatted, /[^\n]\n {0,3}(?:-+|=+)[ \t]*$/m);
+  assert.ok(criteriaSections(formatted).some(({ id }) => id === '1'));
 });
 
 test('docs/acceptance-criteria.md holds the criteria of open items only', () => {

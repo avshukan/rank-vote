@@ -7,6 +7,13 @@
 // form: `## ID-8 Add IRV counting` or the older `## #32 Automate offsite
 // backups`. Any other `##` heading must be one of KNOWN_SECTIONS, so a section
 // the check cannot classify is reported instead of skipped.
+//
+// The check reads lines, not Markdown: every line that opens a `##` heading
+// counts, even inside fenced code or an HTML comment. A parser that misjudged
+// where a code block ends would hide every section after it; reading lines
+// leaves nothing to misjudge. A code example that needs such a line indents it
+// by four spaces. Setext headings (a title over `---`) never reach the file:
+// `pnpm format:check` requires Prettier's output, which has none.
 
 import { BACKLOG_PATH, parseBacklog } from './backlog-promotion.mjs';
 
@@ -15,19 +22,23 @@ export const CRITERIA_PATH = 'docs/acceptance-criteria.md';
 // The `##` sections of the criteria file that belong to no backlog item.
 export const KNOWN_SECTIONS = ['Post-MVP (documented, not required now)'];
 
-const ITEM_HEADING = /^## (?:ID-|#)(\d+)(?:\s|$)/;
+// A CommonMark ATX heading of level 2: up to three spaces, `##`, then a space,
+// a tab or the end of the line. A closing run of `#` is not part of the title.
+const H2 = /^ {0,3}##(?=[ \t]|$)/;
+const CLOSING = /(?:^|[ \t])#+[ \t]*$/;
+const ITEM_ID = /^(?:ID-|#)(\d+)(?:\s|$)/;
 const LIFECYCLE = '`docs/07-process.md`, Acceptance criteria lifecycle';
 
-// Every `##` heading outside fenced code, with its 1-based line and the item ID
-// it names, or `null` for a heading that names none.
+// Every line that opens a `##` heading, with its 1-based line number, its title
+// and the item ID the title starts with, or `null` for a title that names none.
 export function criteriaSections(text) {
   const sections = [];
-  let fenced = false;
   text.split('\n').forEach((line, index) => {
-    if (line.trimStart().startsWith('```')) fenced = !fenced;
-    if (fenced || !line.startsWith('## ')) return;
-    const match = ITEM_HEADING.exec(line);
-    sections.push({ line: index + 1, heading: line.slice(3), id: match ? match[1] : null });
+    const opening = H2.exec(line);
+    if (!opening) return;
+    const heading = line.slice(opening[0].length).replace(CLOSING, '').trim();
+    const match = ITEM_ID.exec(heading);
+    sections.push({ line: index + 1, heading, id: match ? match[1] : null });
   });
   return sections;
 }
@@ -45,7 +56,7 @@ export function lintCriteria(criteriaText, backlogText) {
     if (id === null) {
       if (!KNOWN_SECTIONS.includes(heading)) {
         problems.push(
-          `${at}: \`## ${heading}\` is neither an item section (\`## ID-N Title\`) nor a ` +
+          `${at}: \`${`## ${heading}`.trim()}\` is neither an item section (\`## ID-N Title\`) nor a ` +
             'known section. Start the heading with the item ID, or add it to `KNOWN_SECTIONS` ' +
             'in `scripts/acceptance-criteria.mjs`',
         );
