@@ -225,9 +225,8 @@ with the other Compose projects on the VPS.
 Ranking Vote services publish no host ports. PostgreSQL data lives in the
 explicitly named external volume `rank_vote_prod_postgres_data`, independent of
 the checkout and Compose project lifecycle. Production runs exactly one API
-container until #34 supplies shared rate-limit state. See the full operational
-contract and verification requirements under #29 in
-`docs/acceptance-criteria.md`.
+container until ID-34 supplies shared rate-limit state. The full production
+contract and its verification are in `docs/production.md` (ID-29).
 
 ---
 

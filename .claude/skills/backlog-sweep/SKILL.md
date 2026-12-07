@@ -89,10 +89,11 @@ that is `task-readiness`, which stays a separate step.
    - Moving a row within `Todo` changes its priority; do it only when approved.
 
 6. **Ship the docs.** `make format-check` and
-   `node --test scripts/backlog-promotion.test.mjs` (the backlog format rules),
-   then a PR whose body lists the trigger reasons it covered and links the
-   tracker as `Tracker: #N`. Stop at green CI and hand it over; the merge is
-   the owner's call.
+   `node --test scripts/backlog-promotion.test.mjs scripts/acceptance-criteria.test.mjs`
+   (the backlog format rules and the criteria lifecycle), then a PR whose body
+   lists the trigger reasons it covered and links the tracker as
+   `Tracker: #N`. Stop at green CI and hand it over; the merge is the owner's
+   call.
 
 7. **Leave the tracker to the owner.** It stays open. The owner closes it once
    the approved changes have merged, or once they accept a no-change sweep,

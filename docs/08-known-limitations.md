@@ -107,13 +107,30 @@ prevention.
 
 ## Operations
 
-The owner deployed verified release `v0.1.0` on 2026-09-19, and its runtime
-evidence is recorded under #29 in `docs/acceptance-criteria.md`, including the
-checks that have no recorded result. The repository contains a
-complete local Compose stack for PostgreSQL, migrations, the API and the web
-application. The single-VPS production contract is specified under #29 in
-`docs/acceptance-criteria.md`; `docs/production.md` documents its operator
-sequence. Remaining operational limitations are:
+The owner deployed verified release `v0.1.0` on 2026-09-19 (ID-29). The
+repository contains a complete local Compose stack for PostgreSQL, migrations,
+the API and the web application. `docs/production.md` holds the single-VPS
+production contract and its operator sequence.
+
+Several first-deployment checks of ID-29 have no recorded runtime result.
+ID-62, from [Issue #162](https://github.com/avshukan/rank-vote/issues/162),
+tracks running them:
+
+- the client-IP boundary: Caddy's normalization of forwarding headers, the
+  external proxy and rate-limit probes, and the second-peer check
+- port exposure: API `3000` and PostgreSQL `5432` unreachable through the
+  public and loopback interfaces, a cloud firewall rule listing and an IPv6
+  route check
+- the applied Caddy site: exact `/api/v1` routing, upstream names, certificate
+  renewal, and the validated reload with its rollback
+- recovery: data surviving PostgreSQL recreation, API recovery when PostgreSQL
+  starts later, and recovery after a full host reboot
+
+The full list, with the partly recorded criteria, is _Criteria without recorded
+runtime evidence_ in the
+[ID-29 criteria at `1914f28`](https://github.com/avshukan/rank-vote/blob/1914f28cd76bfe6fa5d291fa689bb8a8d4143d70/docs/acceptance-criteria.md#29-first-production-deploy).
+
+Remaining operational limitations are:
 
 - a merge never deploys: releases are tag-triggered and wait for the owner's
   approval (ID-42), and each deployment has brief downtime while web and API

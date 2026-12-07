@@ -81,7 +81,7 @@ both images and exercises an isolated stack with fresh temporary storage.
 ## Production operations
 
 Verified release `v0.1.0` was deployed to `https://rankvote.avshukan.com` on
-2026-09-19; its evidence is recorded under #29 in `docs/acceptance-criteria.md`.
+2026-09-19 (ID-29); the operator runbook links its evidence.
 Production uses a separate
 `docker-compose.prod.yml`, `make prod-deploy RELEASE_SHA=<full-sha>` and
 `make prod-rollback`. Follow the [operator runbook](docs/production.md) only

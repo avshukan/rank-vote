@@ -1,8 +1,10 @@
-# Production operator runbook (#29)
+# Production contract and operator runbook (ID-29)
 
-**This runbook records the repository implementation for #29. The owner
-deployed it as verified release `v0.1.0` on 2026-09-19; the evidence is under
-the #29 section of `docs/acceptance-criteria.md`.** Host-changing commands
+**This runbook holds the production contract of ID-29 and its repository
+implementation. The owner deployed it as verified release `v0.1.0` on
+2026-09-19; the evidence is linked under
+[Repository evidence and recorded runtime evidence](#repository-evidence-and-recorded-runtime-evidence).**
+Host-changing commands
 require owner operation from a reviewed, merged `main` SHA with successful
 `checks` **and** `containers`; never deploy a PR branch. The owner completed
 the #28 offsite backup and recovery drill for `v0.1.0` on 2026-09-19.
@@ -27,6 +29,38 @@ break-glass recovery.
 | PostgreSQL 17 database / role | `rank_vote_prod` / `rank_vote_app`                        |
 | External data volume          | `rank_vote_prod_postgres_data`                            |
 | Verified release state        | `deploy-state/current.env`, `deploy-state/previous.env`   |
+
+Every deployment, manual or tag-triggered, keeps this contract:
+
+- **One origin.** The web image embeds the non-secret build input
+  `VITE_API_URL=https://rankvote.avshukan.com/api/v1`, checked in the served
+  bundle, so changing it needs a new web image. The API's `CORS_ORIGIN` is
+  exactly the origin, with no development origin or wildcard. DNS points
+  directly at the VPS (section 1)
+- **One trusted hop.** The API gets `TRUSTED_PROXY_HOPS=1` only once
+  inspection shows that all browser traffic crosses exactly one hop, Caddy,
+  and that no direct route reaches the API, through the public or the host's
+  loopback interfaces (sections 1, 3 and 5). The rule covers requests from
+  outside the API container; its own healthcheck calls it over the container's
+  loopback
+- **One API.** Exactly one API container and one Node process; more replicas
+  wait for shared rate-limit state (ID-34)
+- **Fail-closed configuration.** A missing value, or one still equal to a
+  repository development credential or origin, stops the deployment before
+  any running service changes; there is no `${VAR:-default}` fallback. Each
+  service receives only its own settings from `prod.env`, never the whole file
+- **Secrets** never enter Git, image layers or metadata, release manifests,
+  command-line arguments, CI output or logs
+- **Release identity.** Images are built on the VPS from the clean checkout at
+  the full SHA and tagged `rank-vote-api:<full-sha>` and
+  `rank-vote-web:<full-sha>`, never `latest` or the local `:local` tags; there
+  is no image registry. The build and its checks finish before web and API stop
+- **Storage.** No deploy or rollback command runs Compose with `--volumes` or
+  otherwise deletes `rank_vote_prod_postgres_data`; a missing volume is a
+  refusal, never an empty replacement (section 2). The volume is storage, not
+  a backup
+- **Caddy** stays a separately managed project; Ranking Vote never stops or
+  recreates it (section 3)
 
 Ubuntu needs Python 3.9+, Git, Make, `tar`, Docker Engine 24+, Compose 2.20+,
 `ip`, `ss`, `iptables` and `ip6tables`. The production tooling needs no GitHub
@@ -108,6 +142,12 @@ them and refuses to replace an existing file. `/etc/rank-vote` must be
 `root:root 0700`; `prod.env` must be a regular `root:root 0600` file. Both are
 outside git and every build context. `deploy/prod.env.example` is a reference
 with deliberately invalid placeholders, not a working default.
+
+The file holds exactly the six keys that `validate_config` requires:
+`DATABASE_URL`; `PORT=3000`, which the Caddy upstream `rank-vote-api:3000`
+expects (section 4); `CORS_ORIGIN=https://rankvote.avshukan.com`;
+`TRUSTED_PROXY_HOPS=1`; and the two passwords `POSTGRES_BOOTSTRAP_PASSWORD`
+and `POSTGRES_APP_PASSWORD`.
 
 The literal env format is `KEY=value` without quoting, interpolation, whitespace
 or shell commands. Values are never sourced by a shell. If credentials are
@@ -515,8 +555,11 @@ code fix is a new commit with a new patch release.
 ### One-time owner setup
 
 Owner-operated after the ID-42 implementation merges. The first release made
-this way (the one carrying ID-19) supplied the evidence recorded under ID-42 in
-`docs/acceptance-criteria.md`.
+this way, `v0.2.0` (the one carrying ID-19), was prepared, tagged, approved
+once and verified unattended on 2026-10-13, with `previous.env` keeping the
+`v0.1.0` manifest; the VPS GitHub login was removed right after it. The record
+is _Completion evidence_ in the
+[ID-42 criteria at `1914f28`](https://github.com/avshukan/rank-vote/blob/1914f28cd76bfe6fa5d291fa689bb8a8d4143d70/docs/acceptance-criteria.md#id-42-automate-tagged-releases).
 
 1. **Deploy key.** On the workstation, generate a dedicated key:
    `ssh-keygen -t ed25519 -N '' -C rank-vote-release -f rank-vote-release`. The
@@ -551,6 +594,8 @@ this way (the one carrying ID-19) supplied the evidence recorded under ID-42 in
    approves; **Allow administrators to bypass** off; deployment branches and
    tags limited to the tag rule `v*`; secret `PRODUCTION_SSH_KEY` (the private
    key) and variable `PRODUCTION_SSH_KNOWN_HOSTS` (the verified host-key line).
+   No production application or database secret is stored in GitHub; they
+   stay in `/etc/rank-vote/prod.env` on the VPS.
 6. **Tag ruleset** (Settings → Rules → Rulesets → New tag ruleset): target
    `v*`, enforcement active, **Restrict updates** and **Restrict deletions**,
    no bypass.
@@ -588,9 +633,13 @@ The repository tests alone do not establish actual VPS identity/resources,
 firewall/DNS/IPv6, installed Caddy layout and existing sites, production
 secrets/storage, exact merged-SHA build, external HTTPS/browser/client-IP proof,
 production persistence, manifests or tag. The runtime evidence for `v0.1.0` is
-the _Completion evidence_ of the #29 section in `docs/acceptance-criteria.md`,
-which also names the criteria that have no recorded runtime evidence. The
-owner-supplied evidence for completed #28 is recorded in the same file.
+_Completion evidence_ in the
+[ID-29 criteria at `1914f28`](https://github.com/avshukan/rank-vote/blob/1914f28cd76bfe6fa5d291fa689bb8a8d4143d70/docs/acceptance-criteria.md#29-first-production-deploy). Its subsection
+_Criteria without recorded runtime evidence_ names the checks that have no
+recorded result; `docs/08-known-limitations.md` (Operations) summarizes them.
+The owner-supplied evidence of the ID-28 recovery drill is _Completion evidence_
+in the [ID-28 criteria at `1914f28`](https://github.com/avshukan/rank-vote/blob/1914f28cd76bfe6fa5d291fa689bb8a8d4143d70/docs/acceptance-criteria.md#28-manual-offsite-backup), summarized
+in `docs/10-storage.md` (Stage 1).
 
 Reference semantics: [Docker Compose services](https://docs.docker.com/reference/compose-file/services/),
 [Caddy CLI validation/reload](https://caddyserver.com/docs/command-line),

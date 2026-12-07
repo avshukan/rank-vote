@@ -171,7 +171,6 @@ adapts to the column rather than moving the column.
 | 56  | Vote and share on results  | Quality  | Medium | —       | Show share link and Vote action on results          |
 | 57  | Reject blank/dup options   | Quality  | Medium | —       | Trim; reject blank text and equal options           |
 | 58  | Cap poll text length       | Quality  | Medium | —       | Max lengths in shared, API and form                 |
-| 59  | Trim acceptance criteria   | Ops      | Medium | Ready   | Move completed criteria out; keep active ones       |
 | 60  | Optimize context loading   | Ops      | Medium | Blocked | Progressive disclosure for agent docs; needs ID-59  |
 | 61  | Evaluate AIHero skills     | Ops      | High   | Design  | Trials on real tasks first; storage and list open   |
 | 62  | Record #29 runtime checks  | Ops      | High   | —       | Owner runs probes; port/proxy/peer checks first     |
@@ -206,6 +205,7 @@ adapts to the column rather than moving the column.
 |  47 | Fix drag row z-index       | Quality  | Medium | Dragged row drawn on top, through the return after a cancel   |
 |  30 | Drop the scaffold endpoint | Refactor | Medium | Scaffold `GET /api/v1` removed; the prefix root answers `404` |
 |  49 | Add manual triage dispatch | Ops      | Medium | Dispatch triage by `issue_number`; guard runs before Copilot  |
+|  59 | Trim acceptance criteria   | Ops      | Medium | Only open items keep criteria; a CI test rejects stale ones   |
 
 ---
 

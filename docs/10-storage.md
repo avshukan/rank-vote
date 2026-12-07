@@ -96,11 +96,19 @@ winner. This exercised restored poll, option, ballot and entry data rather than
 accepting `pg_restore` success alone. The temporary application, database,
 network, volume, credentials, worktree and image were removed. The verified
 dump and checksum remain offsite under `~/backups/rank-vote/` on the owner's WSL
-machine.
+machine, in a location only the owner can access; cleaning up a restore must
+not remove them.
 
-See `docs/acceptance-criteria.md` for the complete #28 contract and completion
-evidence. The successful drill proved the complete recovery path; the retained
-local copy is the Stage 1 artifact, not the intended long-term backup service.
+Every manual backup keeps the same rules. While staged on the VPS, the dump and
+checksum are readable only by the operator; the filename carries a UTC
+timestamp and no secret; and no production password reaches a command argument
+or shell history.
+
+The drill's full criteria are the
+[ID-28 section at `1914f28`](https://github.com/avshukan/rank-vote/blob/1914f28cd76bfe6fa5d291fa689bb8a8d4143d70/docs/acceptance-criteria.md#28-manual-offsite-backup);
+its subsection _Completion evidence_ is the owner-supplied record. The
+successful drill proved the complete recovery path; the retained local copy is
+the Stage 1 artifact, not the intended long-term backup service.
 
 ### Stage 2 — automated offsite backups
 
@@ -188,8 +196,8 @@ Its first-initialization SQL hook creates the non-superuser app/database owner
 using a separate bootstrap credential; normal deploy requires the existing
 external volume. Prisma's schema engine is preloaded during image build, since
 the migration container's internal database network has no internet access.
-The deployment evidence for `v0.1.0` is recorded under #29 in
-`docs/acceptance-criteria.md`, separately from the #28 recovery drill.
+`docs/production.md` links the deployment evidence for `v0.1.0`, separately
+from the ID-28 recovery drill.
 
 ### Backup / restore
 

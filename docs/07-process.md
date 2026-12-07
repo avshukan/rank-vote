@@ -30,9 +30,9 @@ A deployed increment with:
 Versioning follows SemVer.
 
 The first verified release is tagged `v0.1.0` at
-`7021f3137b597119e39ca13e6a86275da58b28e1` and recorded in `CHANGELOG.md`; its
-runtime evidence is under #29 in `docs/acceptance-criteria.md`. See
-`docs/production.md` for the reviewed tooling and operator sequence.
+`7021f3137b597119e39ca13e6a86275da58b28e1` and recorded in `CHANGELOG.md`.
+`docs/production.md` holds the production contract (ID-29), the reviewed
+tooling and operator sequence, and links the runtime evidence.
 
 ---
 
@@ -86,7 +86,13 @@ request that moves an item to `Done` or `Cancelled` removes the item's section.
 Before that, it moves the contracts and decisions that still constrain later
 changes into the canonical docs and the regression checks into tests;
 everything else, such as baselines and one-off checklists, stays in Git
-history. No archive of completed criteria is kept.
+history. No archive of completed criteria is kept. `pnpm test`
+(`scripts/acceptance-criteria.test.mjs`) fails while the file has a section of
+an item in `Done` or `Cancelled`, of an ID missing from the backlog, or under a
+`##` heading that names no item and is not a known section. Every line that
+opens a `##` heading counts, inside a code block too. Sections are written as
+`##` lines only: the check does not look for other heading forms, such as text
+over `---` or HTML `<h2>`.
 
 For an owner-operated item, that pull request's description holds the runtime
 evidence, without secrets, and the relevant canonical doc gets a one- or
