@@ -59,7 +59,9 @@ runtime evidence is under #29 in `docs/acceptance-criteria.md`. See
    or blocker removal, rerun `task-readiness`. Preparation is not permission
    to implement. Before implementation, agree scope in
    `docs/acceptance-criteria.md` and merge the readiness PR; the implementation
-   PR refers to those criteria instead of restating them. Only a small,
+   PR refers to those criteria instead of restating them, through a link that
+   still works once it removes them: the readiness PR, or the section at a full
+   commit SHA. Only a small,
    low-risk `—` item may use the combined-PR exception, with explicit per-item
    owner approval (see `task-readiness`). Aim for a soft 25–50% of `Todo`
    in `Ready`. If picking a `Ready` item leaves fewer than 2 other `Ready`
@@ -76,6 +78,21 @@ runtime evidence is under #29 in `docs/acceptance-criteria.md`. See
    owner closes the tracker
 7. Each merge should be production-ready; cut a release when there is something
    to release
+
+### Acceptance criteria lifecycle
+
+`docs/acceptance-criteria.md` holds the criteria of open items only. The pull
+request that moves an item to `Done` or `Cancelled` removes the item's section.
+Before that, it moves the contracts and decisions that still constrain later
+changes into the canonical docs and the regression checks into tests;
+everything else, such as baselines and one-off checklists, stays in Git
+history. No archive of completed criteria is kept.
+
+For an owner-operated item, that pull request's description holds the runtime
+evidence, without secrets, and the relevant canonical doc gets a one- or
+two-line summary that links the pull request. A squash merge does not copy the
+description into Git, so this evidence lives on GitHub only. The "Acceptance
+criteria lifecycle" decision in `docs/06-decisions.md` records why.
 
 ---
 

@@ -424,6 +424,12 @@ Chosen:
   stages and the API runtime use Node 22 Alpine plus the repository's pinned
   pnpm version; the web runtime is nginx Alpine. Maintained explicit image tags
   are selected during implementation rather than using `latest`
+- a root `.dockerignore` keeps host `node_modules`, build output, Git metadata
+  and local `.env` files out of the build context, so an image never carries
+  host artifacts or secrets
+- nginx gives Vite's content-hashed `/assets/` long-lived immutable caching and
+  everything else, `index.html` included, `no-cache`, so a new deployment is
+  picked up; other paths fall back to `index.html` for client-side routes
 - the web Docker build requires `VITE_API_URL` and Vite embeds it into the static
   bundle. Compose supplies the local-development URL; #29 supplies the
   production value when building the production image. Runtime templating and
@@ -486,6 +492,8 @@ Chosen:
   blocked
 - return the existing Nest error shape with `429` and mandatory `Retry-After`;
   do not add rate-limit metadata headers or a shared error DTO
+- add no rate-limit UI: the create and ballot forms show the API's message
+  through their existing inline error and retry, keeping what the user entered
 
 Reason:
 
@@ -774,6 +782,41 @@ Initial strategy:
 
 Native mobile app is deferred.
 
+### Mobile layout from 320 CSS px
+
+Status:
+
+- implemented by backlog ID-6; later items cite this as the ID-6 mobile
+  contract
+
+Chosen:
+
+- every page works at every width from 320 CSS px upward; narrower widths are
+  not supported. At 1280 px a page keeps its desktop structure, the centred
+  `max-w-xl` column
+- no page scrolls sideways or renders zoomed out, and no text or control is
+  clipped, truncated or pushed off-screen
+- poll titles, option text and winner text wrap inside their column, even a
+  single unbroken token such as a pasted URL. Wrapping does not rely on a text
+  length limit
+- single-line fields stay inside the viewport and scroll their own text; a
+  share link stays copyable with Copy
+- a results table stays a table, with no horizontally scrolling container: its
+  text column wraps, and position labels (`1-2`) and scores never split across
+  lines
+- every interactive control is at least 24×24 CSS px (WCAG 2.2 AA)
+- on touch, a swipe over a ballot row scrolls the page and a press and hold
+  starts a drag ("Touch drag after a press and hold"); ↑/↓ remain the
+  alternative, and a tap on them never starts a drag
+- Chromium mobile and touch emulation is the required check
+  (`docs/11-testing-strategy.md`, Mobile layout). A spot check on a real iOS
+  Safari and Android Chrome phone is recommended, not required: emulation
+  cannot show iOS long-press text selection
+
+Rejected for ID-6:
+
+- a card layout for results, and a visual redesign, which is ID-45
+
 ---
 
 ## Frontend Routing
@@ -819,6 +862,12 @@ Chosen:
   than 5 px, and the keyboard sensor is unchanged
 - the option text stays the drag activator, with `touch-action: manipulation`
   instead of `none`; the ↑/↓ buttons remain the alternative to dragging
+- **Updated 2026-10-26 (ID-47):** the row being dragged, with a mouse, by touch
+  or with the keyboard, is drawn above every other row and keeps its
+  translucent `opacity-60 shadow-lg` look, so the rows beneath show through it.
+  A cancel ends that look at once; while the row returns to its place, it stays
+  above the resting rows but below a drag started meanwhile. dnd-kit's
+  `DragOverlay` is not used: it would rework the drag rendering tuned for touch
 
 Reason:
 
@@ -1036,3 +1085,58 @@ Rejected:
   sweeps
 - a fixed calendar schedule, which ignores sweeps that already happened, and an
   external scheduler
+
+### Acceptance criteria lifecycle
+
+Status:
+
+- accepted; being implemented by backlog ID-59, whose second pull request adds
+  the test (B)
+
+Chosen:
+
+- **(A)** the pull request that moves an item to `Done` or `Cancelled` removes
+  its `docs/acceptance-criteria.md` section. It first moves durable contracts
+  and decisions into the canonical docs and regression checks into tests. Task
+  history stays in Git and in pull requests; no archive of completed criteria
+  is kept. For an owner-operated item, the runtime evidence goes in that pull
+  request's description, without secrets, and the relevant canonical doc gets
+  a one- or two-line summary that links it. Evidence already in Git is cited
+  through a link pinned to a full commit SHA
+- **(B)** a test in `pnpm test` is the standing safeguard, not a separate sweep
+  process. It fails when the criteria file has a section for an item in `Done`
+  or `Cancelled`, or for an ID that is not in the backlog
+- **(C)** the ID-29 checks that have no recorded runtime result are listed in
+  `docs/08-known-limitations.md` and tracked as Issue #162
+- **(D)** ID-59 lands in two pull requests: first the lifecycle and the
+  sections not related to production, then the production sections and the
+  test
+- **(E)** the _Not specified yet_ list is removed; the _Post-MVP_ list stays
+
+Reason:
+
+- in Issue #155 the file held 240,745 characters, 64% of them in the sections of
+  19 `Done` items, and agents read it as routine context. Completed criteria
+  had also started to contradict `main`, such as the scaffold endpoint ID-30
+  removed
+- a finished item's contracts belong in the canonical docs, where later work
+  looks for them; its checklists and baselines are history
+- a test runs on every pull request, while a sweep step depends on someone
+  remembering it
+- _Not specified yet_ repeated what `docs/backlog.md` shows, since an item in
+  State `—` has had no readiness, and it had gone stale: it still named Issue
+  #121, which became ID-48
+
+Consequences:
+
+- the owner accepted that runtime evidence in a pull request description is on
+  GitHub only, not in Git: a squash merge builds its commit message from the
+  commit messages
+- each pull request that finishes an item also audits its criteria
+- `git show <sha>:docs/acceptance-criteria.md` recovers any removed section
+
+Rejected:
+
+- an archive file of completed criteria — it would grow the same way
+- a periodic cleanup process instead of a test
+- renaming `#N` headings to `ID-N` — the test accepts both forms

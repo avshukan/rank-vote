@@ -81,6 +81,9 @@ that is `task-readiness`, which stays a separate step.
    - A cancelled item moves from `Todo` to the end of `Cancelled` with its ID,
      Title, Type and Level unchanged; Notes becomes the reason. Never delete a
      row or reuse an ID.
+   - A move to `Done` or `Cancelled` removes the item's section from
+     `docs/acceptance-criteria.md` (`docs/07-process.md`, Acceptance criteria
+     lifecycle).
    - Never set `State` to `Ready`; only `task-readiness` does. A sweep may move
      a stale item out of `Ready` when the owner approves.
    - Moving a row within `Todo` changes its priority; do it only when approved.

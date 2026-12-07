@@ -10,9 +10,11 @@ Backlog #29 publishes this prefix at
 `https://rankvote.avshukan.com/api/v1`, where release `v0.1.0` was deployed on
 2026-09-19.
 
-The prefix has no root endpoint. `GET /api/v1` and `GET /api/v1/` answer like
-any unknown path under it, with the standard NestJS `404` (see
-[Error Response Format](#error-response-format)).
+The prefix has no root endpoint (ID-30). `GET /api/v1` and `GET /api/v1/`
+answer like any unknown path under it, with the standard NestJS `404` (see
+[Error Response Format](#error-response-format)). Caddy routes the exact prefix
+and every path under it to the API, so both get the API's JSON error, not the
+web app's page.
 
 ---
 
@@ -126,7 +128,8 @@ The two public anonymous write endpoints have independent fixed-window buckets:
 | `POST /polls`             | 5 requests          | 60 minutes |
 | `POST /polls/:id/ballots` | 300 requests        | 60 minutes |
 
-The ballot bucket spans all poll IDs. Each window starts with the first request
+The ballot bucket spans all poll IDs. Reads, `/api/v1/health` and CORS
+preflight requests are not limited. Each window starts with the first request
 for that client and route bucket and expires 3,600 seconds later. The first N
 requests pass the limiter; N+1 receives `429`. Attempts count before validation
 and application handling, so requests that return `400` or `404` consume
@@ -207,7 +210,8 @@ Notes:
 - `scores` always contains ALL poll options, sorted by `score` DESC, then by `option.order` ASC
 - `title` is included so the results page renders with a single request
 - When no ballots have been submitted: `winners: []`, `scores` contains all options with `score: 0`, `totalBallots: 0`
-- Borda scoring: an option ranked `r` out of `N` options earns `N − r` points
+- Borda scoring (ID-4): an option ranked `r` out of `N` options earns `N − r`
+  points
 - Results are calculated on the fly (no caching)
 
 Score breakdown — `breakdown` shows how an entry's Borda score was built

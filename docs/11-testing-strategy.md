@@ -140,6 +140,28 @@ Framework: Vitest + React Testing Library
 
 ---
 
+### Mobile layout
+
+jsdom has no layout, so the ID-6 mobile contract (`docs/06-decisions.md`,
+"Mobile layout from 320 CSS px") is checked in Chromium with mobile and touch
+emulation, against `make web` and `make api`. `verify-app` step 8 describes the
+measurement at 320 CSS px; this check repeats it at 375.
+
+- **Pages,** each at 320 and 375 CSS px: the create form with 2 and 10
+  options, "Poll created" with its share link, the ballot with a few and with
+  10 options, the results with a single winner, tied winners and no ballots,
+  the Details view and "Poll not found". The ballot, results and Details view
+  use the `long content` poll from `make seed`. A page added later joins the
+  list
+- **Measurements** on each: `document.documentElement.scrollWidth` is at most
+  the emulated width (compare with that width, not `window.innerWidth`), and
+  every `button`, `a[href]` and `input` is at least 24×24 CSS px
+- **Gestures** at 320 px on the `long content` ballot: a swipe scrolls and
+  keeps the ranking, a press, hold and move reorders, and a tap on ↑/↓ moves
+  one place. At 1280 px a mouse drag still reorders
+
+---
+
 ## Repository Tooling
 
 Node helpers under `scripts/` use the built-in `node:test` runner with

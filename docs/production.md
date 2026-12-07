@@ -350,10 +350,14 @@ Run from the current clean CI-green tooling checkout. The operator must type
 `COMPATIBLE <previous-sha>` only after reviewing **all already-applied migrations**
 against the previous code. Rollback reads `previous.env`, stops/recreates only
 web/API, repeats health and public verification, then records that application
-as current. It never builds images, runs migrations, operates PostgreSQL or
-rolls data back. If compatibility is uncertain, continue downtime and use a
-reviewed forward fix or a separately chosen restore procedure. A first failed
-deployment cannot be rolled back to a nonexistent previous application.
+as current. It runs the current tooling's public smoke against the previous
+release's images, so that smoke must also pass on older releases: it asserts
+nothing about `GET /api/v1`, which `v0.2.0` still answers with the scaffold
+that ID-30 removed. Rollback never builds images, runs migrations, operates
+PostgreSQL or rolls data back. If compatibility is uncertain, continue downtime
+and use a reviewed forward fix or a separately chosen restore procedure. A
+first failed deployment cannot be rolled back to a nonexistent previous
+application.
 
 ## 8. Tag and immediate recovery handoff — manual path, after verified deployment only
 

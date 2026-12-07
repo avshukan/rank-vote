@@ -116,7 +116,9 @@ may need explicit contracts, examples, failure cases and owner decisions.
      permission and the readiness result in the PR description. When the
      acceptance criteria are met, `make verify` passes and applicable manual
      runtime checks are complete, move the item from `Todo` directly to
-     `Done` in that PR. Do not land an intermediate `Ready` state on `main`.
+     `Done` in that PR. Before merge, remove its criteria section from
+     `docs/acceptance-criteria.md`; the PR description keeps the criteria with
+     the readiness result. Do not land an intermediate `Ready` state on `main`.
      Review and merge remain the owner's decision. If readiness finds new
      material decisions or blockers, stop and use the separate readiness path.
 
