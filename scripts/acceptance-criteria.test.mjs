@@ -4,8 +4,6 @@ import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import * as prettier from 'prettier';
-
 import { BACKLOG_PATH } from './backlog-promotion.mjs';
 import {
   CRITERIA_PATH,
@@ -164,21 +162,32 @@ test('headings are read as CommonMark reads them', () => {
   );
 });
 
-test('no setext heading survives Prettier, so none can hide a section', async () => {
-  const setext = [
+test('a level-2 heading in another form is reported, even under prettier-ignore', () => {
+  const text = [
     '# Acceptance Criteria',
     '',
+    '## ID-4 Fixture item 4',
+    '',
+    '<!-- prettier-ignore -->',
     'ID-1 Fixture item 1',
     '---',
     '',
-    'ID-3 Fixture',
-    'item 3',
+    '<h2>ID-3 Fixture item 3</h2>',
+    '',
+    'A paragraph, then a thematic break',
+    '',
     '---',
     '',
-  ];
-  const formatted = await prettier.format(setext.join('\n'), { parser: 'markdown' });
-  assert.doesNotMatch(formatted, /[^\n]\n {0,3}(?:-+|=+)[ \t]*$/m);
-  assert.ok(criteriaSections(formatted).some(({ id }) => id === '1'));
+    '## ID-9 A thematic break right under a heading',
+    '---',
+  ].join('\n');
+  assert.deepEqual(lintCriteria(text, fixtureBacklog), [
+    `${CRITERIA_PATH} line 6: \`ID-1 Fixture item 1\` over \`---\` is a level-2 heading this ` +
+      'check does not read. Write it as `## ID-1 Fixture item 1`, or leave a blank line before ' +
+      '`---`',
+    `${CRITERIA_PATH} line 9: \`<h2>ID-3 Fixture item 3</h2>\` is a level-2 heading this check ` +
+      'does not read. Write it as `## Title`',
+  ]);
 });
 
 test('docs/acceptance-criteria.md holds the criteria of open items only', () => {

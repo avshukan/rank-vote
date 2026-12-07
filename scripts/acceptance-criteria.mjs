@@ -11,9 +11,10 @@
 // The check reads lines, not Markdown: every line that opens a `##` heading
 // counts, even inside fenced code or an HTML comment. A parser that misjudged
 // where a code block ends would hide every section after it; reading lines
-// leaves nothing to misjudge. A code example that needs such a line indents it
-// by four spaces. Setext headings (a title over `---`) never reach the file:
-// `pnpm format:check` requires Prettier's output, which has none.
+// leaves nothing to misjudge. A level-2 heading in another form, a line of text
+// over `---` (setext) or an HTML `<h2>`, is reported rather than read: Prettier
+// keeps both under `<!-- prettier-ignore -->`. A code example that needs such a
+// line indents it by four spaces.
 
 import { BACKLOG_PATH, parseBacklog } from './backlog-promotion.mjs';
 
@@ -27,18 +28,30 @@ export const KNOWN_SECTIONS = ['Post-MVP (documented, not required now)'];
 const H2 = /^ {0,3}##(?=[ \t]|$)/;
 const CLOSING = /(?:^|[ \t])#+[ \t]*$/;
 const ITEM_ID = /^(?:ID-|#)(\d+)(?:\s|$)/;
+// The other forms of a level-2 heading: a setext underline of `-` right under a
+// line of text, and an HTML `<h2>` tag.
+const SETEXT_UNDERLINE = /^ {0,3}-+[ \t]*$/;
+const HTML_H2 = /^ {0,3}<h2(?=[\s>/]|$)/i;
 const LIFECYCLE = '`docs/07-process.md`, Acceptance criteria lifecycle';
 
-// Every line that opens a `##` heading, with its 1-based line number, its title
-// and the item ID the title starts with, or `null` for a title that names none.
+// Every level-2 heading, with its 1-based line number, its title, the item ID
+// the title starts with (`null` if it names none) and its form: `atx` for a
+// `##` line, `setext` or `html` for the forms the check does not read.
 export function criteriaSections(text) {
   const sections = [];
-  text.split('\n').forEach((line, index) => {
+  const lines = text.split(/\r?\n/);
+  lines.forEach((line, index) => {
     const opening = H2.exec(line);
-    if (!opening) return;
-    const heading = line.slice(opening[0].length).replace(CLOSING, '').trim();
-    const match = ITEM_ID.exec(heading);
-    sections.push({ line: index + 1, heading, id: match ? match[1] : null });
+    const above = lines[index - 1] ?? '';
+    if (opening) {
+      const heading = line.slice(opening[0].length).replace(CLOSING, '').trim();
+      const match = ITEM_ID.exec(heading);
+      sections.push({ line: index + 1, heading, id: match ? match[1] : null, form: 'atx' });
+    } else if (SETEXT_UNDERLINE.test(line) && above.trim() && !H2.test(above)) {
+      sections.push({ line: index, heading: above.trim(), id: null, form: 'setext' });
+    } else if (HTML_H2.test(line)) {
+      sections.push({ line: index + 1, heading: line.trim(), id: null, form: 'html' });
+    }
   });
   return sections;
 }
@@ -51,8 +64,22 @@ export function lintCriteria(criteriaText, backlogText) {
   }
 
   const problems = [];
-  for (const { line, heading, id } of criteriaSections(criteriaText)) {
+  for (const { line, heading, id, form } of criteriaSections(criteriaText)) {
     const at = `${CRITERIA_PATH} line ${line}`;
+    if (form === 'setext') {
+      problems.push(
+        `${at}: \`${heading}\` over \`---\` is a level-2 heading this check does not read. ` +
+          `Write it as \`## ${heading}\`, or leave a blank line before \`---\``,
+      );
+      continue;
+    }
+    if (form === 'html') {
+      problems.push(
+        `${at}: \`${heading}\` is a level-2 heading this check does not read. Write it as ` +
+          '`## Title`',
+      );
+      continue;
+    }
     if (id === null) {
       if (!KNOWN_SECTIONS.includes(heading)) {
         problems.push(

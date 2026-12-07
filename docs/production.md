@@ -143,6 +143,12 @@ them and refuses to replace an existing file. `/etc/rank-vote` must be
 outside git and every build context. `deploy/prod.env.example` is a reference
 with deliberately invalid placeholders, not a working default.
 
+The file holds exactly the six keys that `validate_config` requires:
+`DATABASE_URL`; `PORT=3000`, which the Caddy upstream `rank-vote-api:3000`
+expects (section 4); `CORS_ORIGIN=https://rankvote.avshukan.com`;
+`TRUSTED_PROXY_HOPS=1`; and the two passwords `POSTGRES_BOOTSTRAP_PASSWORD`
+and `POSTGRES_APP_PASSWORD`.
+
 The literal env format is `KEY=value` without quoting, interpolation, whitespace
 or shell commands. Values are never sourced by a shell. If credentials are
 changed manually, `DATABASE_URL` must contain the exactly percent-encoded
@@ -588,6 +594,9 @@ is _Completion evidence_ in the
    approves; **Allow administrators to bypass** off; deployment branches and
    tags limited to the tag rule `v*`; secret `PRODUCTION_SSH_KEY` (the private
    key) and variable `PRODUCTION_SSH_KNOWN_HOSTS` (the verified host-key line).
+   The Environment holds only these two. No production application or
+   database secret is stored in GitHub; they stay in `/etc/rank-vote/prod.env`
+   on the VPS.
 6. **Tag ruleset** (Settings → Rules → Rulesets → New tag ruleset): target
    `v*`, enforcement active, **Restrict updates** and **Restrict deletions**,
    no bypass.
