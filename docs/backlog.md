@@ -174,6 +174,7 @@ adapts to the column rather than moving the column.
 | 60  | Optimize context loading   | Ops      | Medium | Blocked | Progressive disclosure for agent docs; needs ID-59  |
 | 61  | Evaluate AIHero skills     | Ops      | High   | Design  | Trials on real tasks first; storage and list open   |
 | 62  | Record #29 runtime checks  | Ops      | High   | —       | Owner runs probes; port/proxy/peer checks first     |
+| 63  | Move constraints to docs   | Ops      | Medium | —       | Key constraints live in 06-decisions with reasons   |
 
 ---
 
