@@ -9,7 +9,7 @@ User opens the app
 - question
 - options (2–10)
 
-→ clicks "Create"
+→ clicks "Start poll"
 
 → gets a unique link
 

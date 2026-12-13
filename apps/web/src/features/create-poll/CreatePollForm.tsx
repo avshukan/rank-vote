@@ -119,7 +119,7 @@ export function CreatePollForm() {
         disabled={!canSubmit || submitting}
         className="rounded bg-blue-600 px-4 py-2 font-medium text-white disabled:opacity-40"
       >
-        {submitting ? 'Creating…' : 'Create poll'}
+        {submitting ? 'Creating…' : 'Start poll'}
       </button>
     </form>
   );

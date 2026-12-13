@@ -20,7 +20,7 @@ describe('CreatePollForm', () => {
     const user = userEvent.setup();
     render(<CreatePollForm />);
 
-    const submit = screen.getByRole('button', { name: 'Create poll' });
+    const submit = screen.getByRole('button', { name: 'Start poll' });
     expect(submit).toBeDisabled();
 
     await user.type(screen.getByLabelText('Question'), 'Lunch?');
@@ -63,7 +63,7 @@ describe('CreatePollForm', () => {
     await user.type(screen.getByLabelText('Question'), '  Lunch?  ');
     await user.type(screen.getByLabelText('Option 1'), 'Pizza');
     await user.type(screen.getByLabelText('Option 2'), 'Sushi');
-    await user.click(screen.getByRole('button', { name: 'Create poll' }));
+    await user.click(screen.getByRole('button', { name: 'Start poll' }));
 
     expect(createPollMock).toHaveBeenCalledWith({
       title: 'Lunch?',
