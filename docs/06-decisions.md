@@ -968,6 +968,15 @@ Chosen:
   prompt also states the exact, never numbered `### Candidate backlog entry`
   heading backlog promotion parses and requires the acceptance-label line on
   every `Keep`
+- **gh-aw v0.89.21, checked from source on 2026-11-05:** the compiler adds an
+  `aw_context` input to every `workflow_dispatch`, and the ID-49 guard refuses a
+  non-empty value; `safe-outputs.add-comment.target` is read with `parseInt`
+  (`62abc` becomes #62), and an empty value falls back to the triggering Issue;
+  the setup action copies every `.cjs` helper into each job, so a custom step
+  can `require` one after calling `setupGlobals`. Re-check these after any gh-aw
+  upgrade. When a triage run fails, read the agent log for the model first
+  (`model_not_supported`, `alias resolution`); a failed agent also fails the
+  `detection` job, as a consequence rather than a second cause
 
 Rejected:
 

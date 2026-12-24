@@ -200,7 +200,10 @@ Backlog #29 targets the existing Ubuntu DigitalOcean VPS reached as
 `pet-projects-1` (`165.22.91.190`). Ranking Vote lives at
 `/opt/apps/rank-vote` under the fixed Compose project `rank-vote-prod`; the
 existing Caddy stack under `/opt/infrastructure/caddy` remains separately
-managed.
+managed. The same VPS and Caddy also serve the owner's other pet project,
+puzzle-photos, so a service with a per-account quota (uptime checks, error
+tracking, backup storage) is weighed across both projects. puzzle-photos itself
+stays out of this repository's scope and acceptance criteria.
 
 ```text
 Internet

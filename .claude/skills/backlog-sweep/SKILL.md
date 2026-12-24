@@ -86,7 +86,8 @@ that is `task-readiness`, which stays a separate step.
      lifecycle).
    - Never set `State` to `Ready`; only `task-readiness` does. A sweep may move
      a stale item out of `Ready` when the owner approves.
-   - Moving a row within `Todo` changes its priority; do it only when approved.
+   - Row order in `Todo` carries no priority — Level and State do — so never
+     recommend moving a row within `Todo`.
 
 6. **Ship the docs.** `make format-check` and
    `node --test scripts/backlog-promotion.test.mjs scripts/acceptance-criteria.test.mjs`
@@ -107,5 +108,5 @@ that is `task-readiness`, which stays a separate step.
   merging would close the tracker while a newer request may be waiting.
 - A no-change sweep is a valid result; say so and leave the tracker to the
   owner.
-- `Todo` is ordered by priority, not by ID, and its Notes column is narrower
+- `Todo` is not ordered by ID or by priority, and its Notes column is narrower
   than `Cancelled`'s (51 vs 61 characters) — a reason may need its own wording.

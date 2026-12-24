@@ -44,6 +44,8 @@ on 2026-09-16; production deployment still requires both jobs on its exact SHA.
 
 ## Roadmap
 
+Waves start only when the owner asks; an agent does not begin one on its own.
+
 ### Wave 2 — AI cross-review
 
 `anthropics/claude-code-action@v1` workflow reviews every PR (including
