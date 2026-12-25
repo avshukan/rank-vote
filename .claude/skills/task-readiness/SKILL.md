@@ -127,8 +127,9 @@ may need explicit contracts, examples, failure cases and owner decisions.
 
 ## Gotchas learned the hard way
 
-- `Todo` is ordered for work selection, not by backlog ID. Keep fixed-width
-  rows intact; put longer temporary notes outside the table.
+- Row order in `Todo` carries no priority — Level and State do — and is not by
+  backlog ID; never reorder rows. Keep fixed-width rows intact; put longer
+  temporary notes outside the table.
 - A scope exclusion already fixed by canonical documentation, an accepted
   decision or another tracked item needs a citation, not a new owner decision.
   New product/design exclusions and owner-operated checks need owner approval.

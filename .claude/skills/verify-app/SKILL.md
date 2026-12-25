@@ -112,6 +112,42 @@ Any slice that touches `apps/web`, before opening the PR. API-only changes need
      comparison always passes
    - every `button`, `a[href]` and `input` is at least 24×24 CSS px
 
+   For touch gestures, drag and drop, or an automated measurement, use an
+   emulated phone; see "Mobile and touch checks" below.
+
+## Mobile and touch checks
+
+Recipes that worked for the 320 px contract (ID-6), touch drag (ID-47) and
+installability (ID-11):
+
+- `make render-app` cannot emulate a phone. Install `playwright-core` into a
+  scratch directory, never the repository, at the version whose Chromium is
+  already in the Playwright cache (`~/Library/Caches/ms-playwright/` on macOS).
+  Use a context with `isMobile`, `hasTouch` and `deviceScaleFactor: 2`.
+- Check overflow per element too: a flex input beside a button can overflow its
+  column while the page itself stays within 320 px.
+- CDP `Input.dispatchTouchEvent` sequences produce real scrolling. Headless
+  Chromium raises no long-press menu, even on plain text, so test `contextmenu`
+  cancellation by dispatching one mid-hold.
+- Route stubs must match the API origin (`http://localhost:3000/**`): a bare
+  `**/results` glob also catches the SPA's own page navigation.
+- A touch-drag target below the fold hands the drag to dnd-kit auto-scroll,
+  which runs to the page end. Scroll the ranking list to the viewport top first
+  so source and target rows are both visible.
+- dnd-kit sensors listen for `keydown` on `document`, not `window`; synthetic
+  Space, Arrow and Escape events dispatched on `window` silently do nothing.
+- Make a visual check prove it can fail: build a before and an after bundle into
+  scratch `outDir`s from a one-line mutation and run the check on both. To try a
+  style fix without touching the source, inject it with `page.addStyleTag`.
+- Paint order: measure which share of points along the dragged row's vertical
+  centre line (one x, y across the row's height) hits the row itself with
+  `elementFromPoint`.
+- Installability: under `browser.newContext()` CDP
+  `Page.getInstallabilityErrors` always adds `in-incognito`. Use
+  `chromium.launchPersistentContext(<scratch dir>)` with the full Chrome for
+  Testing binary from the Playwright cache. Any localhost port counts as secure,
+  so a `python3 -m http.server` of a scratch build works.
+
 ## Gotchas learned the hard way
 
 - If the app misbehaves, compare it with `main` in a separate worktree when
@@ -126,4 +162,5 @@ Any slice that touches `apps/web`, before opening the PR. API-only changes need
   per hour from one client IP (ID-31). After one seed, a single further poll
   fits in that hour; a second `make seed` stops part-way with
   `HTTP Error 429: Too Many Requests`. The limit is kept in the API's memory,
-  so restarting `make api` resets it.
+  so restarting `make api` resets it. Repeated automated runs can stub
+  `POST /polls` instead.

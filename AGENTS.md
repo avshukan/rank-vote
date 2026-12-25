@@ -132,7 +132,9 @@ Production tooling/container changes also require `make prod-check` and
 - CI is green before merge
 - The PR has been through code review — a green gate says the build passed, not
   that anyone read the diff. An agent opens the PR and hands it over; merging is
-  the repository owner's call, never the agent's
+  the repository owner's call, never the agent's. A merge the owner performed or
+  approved is a decision about that one PR, never standing permission for the
+  next
 
 When a change touches a command, grep for a stable part of its **old** form
 (`pnpm lint`) rather than the part you are changing — a copy that has already

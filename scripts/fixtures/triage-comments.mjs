@@ -1,5 +1,11 @@
 // Triage comments as the issue-triage workflow posts them, shared by the
 // backlog promotion and triage eligibility tests.
+//
+// To reproduce a body exactly, run gh-aw's own handler under Node rather than
+// writing it by hand: `main(config)` from `actions/setup/js/add_comment.cjs` in
+// a scratch clone of github/gh-aw at the lock file's version, with mocked
+// `global.core`, `github` and `context` and the lock file's env. Regenerate
+// after any gh-aw upgrade.
 
 // A `Keep` recommendation from a manual `workflow_dispatch` run for Issue #62,
 // exactly as gh-aw v0.89.21's own `add_comment` handler renders it with this

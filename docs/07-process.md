@@ -86,7 +86,13 @@ request that moves an item to `Done` or `Cancelled` removes the item's section.
 Before that, it moves the contracts and decisions that still constrain later
 changes into the canonical docs and the regression checks into tests;
 everything else, such as baselines and one-off checklists, stays in Git
-history. No archive of completed criteria is kept. `pnpm test`
+history. Trace the section criterion by criterion, not as a whole: name each
+criterion's destination — a canonical doc line, a test, the pinned evidence
+link, or Git history only — and grep the canonical doc for each concrete value
+(a port, a key name, a rule such as "no production secret is stored in GitHub").
+The pull request description lists those destinations. Judging a section as
+"mostly already in the docs" lost three rules in ID-59. No archive of completed
+criteria is kept. `pnpm test`
 (`scripts/acceptance-criteria.test.mjs`) fails while the file has a section of
 an item in `Done` or `Cancelled`, of an ID missing from the backlog, or under a
 `##` heading that names no item and is not a known section. Every line that
